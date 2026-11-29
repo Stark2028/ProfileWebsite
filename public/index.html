@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb" id="theme-color-meta">
+  <meta name="description" content="Sameer Prasad — Software Engineer & IIIT Allahabad undergrad. Offline navigation, serverless systems, and content-addressable storage.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sameer Prasad — Software Engineering Portfolio">
+  <meta property="og:description" content="Selected engineering work across offline navigation, serverless planning, and content-addressable storage.">
+  <title>Sameer Prasad — Software Engineering Portfolio</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="assets/portfolio.js" defer></script>
+</head>
+<body id="top">
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader" hidden>
+    <canvas id="loaderCanvas" aria-hidden="true"></canvas>
+    <div class="loader-content">
+      <div class="loader-logo">
+        <img src="assets/mark.svg" width="48" height="48" alt="">
+        <span class="loader-name">Sameer Prasad</span>
+      </div>
+      <div class="loader-bar-track" aria-hidden="true">
+        <div class="loader-bar"></div>
+      </div>
+      <p class="loader-tagline">Building software for real-world constraints</p>
+    </div>
+    <button class="loader-skip" id="loaderSkip" type="button" aria-label="Skip intro">Skip <span aria-hidden="true">→</span></button>
+  </div>
+
+  <!-- Theme toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+    <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <header class="site-header" id="siteHeader">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#top" aria-label="Sameer Prasad, back to top">
+        <img src="assets/mark.svg" width="32" height="32" alt="">
+        <span>Sameer Prasad</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-contact" href="#contact">Get in touch <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="frame hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-role">
+          <span class="role-dot" aria-hidden="true"></span>
+          Software engineer <span class="role-sep">·</span> IIIT Allahabad
+        </p>
+        <h1 id="hero-title" class="hero-title-animate">
+          <span class="hero-line"><span class="hero-line-inner">Sameer</span></span>
+          <span class="hero-line"><span class="hero-line-inner"><em>Prasad.</em></span></span>
+        </h1>
+        <p class="hero-statement typewriter" id="heroTypewriter"></p>
+        <p class="hero-description reveal-el">From maps that work without signal to systems that make hard decisions explainable.</p>
+        <div class="actions reveal-el">
+          <a class="button button-primary magnetic" href="#work">
+            <span class="btn-text">Explore my work</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link magnetic" href="https://github.com/Stark2028">
+            GitHub <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <a class="hero-feature reveal-el" href="#offgrid" aria-label="Read the OffGrid project overview">
+        <img src="assets/offgrid-1120.webp" srcset="assets/offgrid-640.webp 640w, assets/offgrid-1120.webp 1120w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1400px) 46vw, 610px" width="1120" height="747" alt="" fetchpriority="high">
+        <div class="hero-feature-overlay" aria-hidden="true"></div>
+        <span class="feature-caption eyebrow reveal-el"><span class="feature-dot" aria-hidden="true"></span> Featured project</span>
+        <span class="feature-bottom">
+          <span>
+            <span class="feature-title">OffGrid</span>
+            <span class="feature-description">Offline navigation for Android</span>
+          </span>
+          <span class="feature-icon" aria-hidden="true">↘</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ===================== FACT STRIP ===================== -->
+    <div class="frame fact-strip" aria-label="At a glance">
+      <div class="fact-item reveal-el">
+        <span class="fact-number"><span class="counter" data-target="17">0</span></span>
+        <span class="fact-label">Global Rank</span>
+        <span class="fact-value">CodeChef Starters 235</span>
+      </div>
+      <div class="fact-item reveal-el">
+        <span class="fact-number"><span class="counter" data-target="2">0</span></span>
+        <span class="fact-label">Production Apps</span>
+        <span class="fact-value">Shipped end to end</span>
+      </div>
+      <div class="fact-item reveal-el">
+        <span class="fact-number"><span class="counter" data-target="4">0</span>+</span>
+        <span class="fact-label">Technologies</span>
+        <span class="fact-value">Full-stack developer</span>
+      </div>
+    </div>
+
+    <!-- ===================== WORK ===================== -->
+    <section id="work" class="frame section work" aria-labelledby="work-title">
+      <div class="section-heading reveal-el">
+        <div>
+          <p class="eyebrow">Selected Projects</p>
+          <h2 id="work-title">Work that <em>matters.</em></h2>
+        </div>
+        <p>Three projects spanning mobile, cloud, and systems engineering — each solving a real constraint.</p>
+      </div>
+
+      <!-- Lead Project: OffGrid -->
+      <article id="offgrid" class="lead-project reveal-el" aria-labelledby="offgrid-title">
+        <div class="lead-project-copy">
+          <p class="eyebrow project-kind">
+            <span class="lead-project-category"><svg class="icon-sm" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobile engineering</span>
+            <span class="lead-project-status">Development pilot</span>
+          </p>
+          <h3 id="offgrid-title">OffGrid</h3>
+          <p class="project-subtitle">Find a walking route without a connection.</p>
+          <p>Save an area while you're online, then search and calculate a route on your device. Map packs are checked before activation, so a failed update leaves the previous map usable.</p>
+          <div class="project-tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Capacitor</span>
+            <span class="tag">MapLibre</span>
+            <span class="tag">SQLite</span>
+          </div>
+          <div class="project-actions">
+            <a class="button button-primary" href="https://github.com/Stark2028/offgrid-emergency-nav">
+              View on GitHub <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <dl class="offgrid-decisions">
+          <div class="decision-item">
+            <dt>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Local maps
+            </dt>
+            <dd>Verified OpenStreetMap packs</dd>
+          </div>
+          <div class="decision-item">
+            <dt>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Routing
+            </dt>
+            <dd>On-device A* pathfinding</dd>
+          </div>
+          <div class="decision-item">
+            <dt>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Platforms
+            </dt>
+            <dd>Android app &amp; web companion</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Project Grid -->
+      <div class="project-grid">
+        <article class="project tilt-card reveal-el" aria-labelledby="gather-title">
+          <div class="project-image-wrap">
+            <div class="project-image gather-image">
+              <img src="assets/gather.webp" alt="Gather app interface" width="960" height="640" loading="lazy">
+              <div class="project-image-overlay"></div>
+            </div>
+            <div class="project-glow gather-glow" aria-hidden="true"></div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow project-kind">
+              <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              Serverless planning
+            </p>
+            <h3 id="gather-title">Gather</h3>
+            <p>A meetup planner that finds a time and venue within everyone's limits. Its balanced option minimizes the longest round trip and explains why the plan works.</p>
+            <div class="project-tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">AWS Lambda</span>
+              <span class="tag">DynamoDB</span>
+            </div>
+            <a class="text-link magnetic" href="https://github.com/Stark2028/gather">Gather on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project tilt-card reveal-el" aria-labelledby="vault-title">
+          <div class="project-image-wrap">
+            <div class="project-image vault-image">
+              <img src="assets/assetvault.webp" alt="AssetVault interface" width="960" height="640" loading="lazy">
+              <div class="project-image-overlay"></div>
+            </div>
+            <div class="project-glow vault-glow" aria-hidden="true"></div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow project-kind">
+              <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              Storage systems
+            </p>
+            <h3 id="vault-title">AssetVault</h3>
+            <p>A storage service and CLI for large game and design files. It reuses unchanged chunks across versions and uses edit locks to prevent conflicting writes.</p>
+            <div class="project-tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">FastCDC</span>
+              <span class="tag">Merkle Trees</span>
+              <span class="tag">SQLite</span>
+            </div>
+            <a class="text-link magnetic" href="https://github.com/Stark2028/AssetVault">AssetVault on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== TECH STACK MARQUEE ===================== -->
+    <div class="tech-marquee-wrap" aria-label="Technologies">
+      <div class="tech-marquee" id="techMarquee">
+        <div class="marquee-track">
+          <span class="marquee-item">TypeScript</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">React</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Next.js</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Node.js</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">AWS</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">DynamoDB</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">FastAPI</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">MapLibre</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">SQLite</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Docker</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Git</span><span class="marquee-sep">✦</span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-item">TypeScript</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">React</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Next.js</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Node.js</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">AWS</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">DynamoDB</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">FastAPI</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">MapLibre</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">SQLite</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Docker</span><span class="marquee-sep">✦</span>
+          <span class="marquee-item">Git</span><span class="marquee-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="experience section" aria-labelledby="experience-title">
+      <div class="frame">
+        <div class="editorial-grid">
+          <h2 id="experience-title" class="reveal-el">Experience<span class="period">.</span></h2>
+          <div class="experience-list">
+            <article class="experience-card reveal-el">
+              <div class="experience-header">
+                <p class="eyebrow">
+                  <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  Software Development Internship
+                </p>
+                <span class="experience-badge">2024</span>
+              </div>
+              <h3>Aplus Technology Solutions</h3>
+              <p>Shipped two production web applications end to end using Next.js and FastAPI, with deployments on Vercel.</p>
+              <div class="experience-tags">
+                <span>Next.js</span>
+                <span>FastAPI</span>
+                <span>Vercel</span>
+              </div>
+            </article>
+            <article class="experience-card reveal-el">
+              <div class="experience-header">
+                <p class="eyebrow">
+                  <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Research Fellowship
+                </p>
+                <span class="experience-badge">Research</span>
+              </div>
+              <h3>IoT Security Research</h3>
+              <p>Worked on a security audit framework for IoT networks through a fellowship sponsored by C3iHub, IIT Kanpur.</p>
+              <div class="experience-tags">
+                <span>IoT Security</span>
+                <span>C3iHub IITK</span>
+                <span>Audit Framework</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="frame section about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-copy reveal-el">
+          <h2 id="about-title">About <em>me.</em></h2>
+          <p>I'm a final-year B.Tech student in Information Technology at IIIT Allahabad. I'm interested in how software behaves when real constraints kick in — limited connectivity, conflicting schedules, or large files that change a little at a time.</p>
+          <p>Outside engineering, I play competitive badminton and I'm always looking for new challenges.</p>
+          <div class="about-links">
+            <a href="https://www.linkedin.com/in/prasadsameer/" class="social-link magnetic" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/Stark2028" class="social-link magnetic" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="mailto:sameer.prasad@example.com" class="social-link magnetic" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="highlights reveal-el" aria-label="Highlights">
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="highlight-content">
+              <dt class="highlight-number">Global Rank 17</dt>
+              <dd class="highlight-desc">CodeChef Starters 235</dd>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="10.5 21 15.5 15 21 15 15.5 9 10.5 3 10.5 21"/></svg>
+            </div>
+            <div class="highlight-content">
+              <dt class="highlight-number">Gold Medal</dt>
+              <dd class="highlight-desc">All India Inter-IIIT men's badminton</dd>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="highlight-content">
+              <dt class="highlight-number">B.Tech IT</dt>
+              <dd class="highlight-desc">IIIT Allahabad — Final Year</dd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER / CONTACT ===================== -->
+  <footer id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="footer-particles" aria-hidden="true"></div>
+    <div class="frame">
+      <div class="contact-main">
+        <div class="contact-copy reveal-el">
+          <p class="eyebrow">Get In Touch</p>
+          <h2 id="contact-title">Let's build<br>something <em>great.</em></h2>
+          <p class="contact-desc">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+        </div>
+        <div class="contact-actions reveal-el">
+          <a class="button button-primary button-lg magnetic" href="https://www.linkedin.com/in/prasadsameer/">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>Message me on LinkedIn</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-ghost magnetic" href="https://github.com/Stark2028">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-divider" aria-hidden="true"></div>
+        <div class="footer-inner">
+          <span class="footer-brand">
+            <img src="assets/mark.svg" width="20" height="20" alt="">
+            Sameer Prasad
+          </span>
+          <div class="footer-links">
+            <a href="https://github.com/Stark2028" class="text-link">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/prasadsameer/" class="text-link">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#top">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Background canvas for particles -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+</body>
+</html>
